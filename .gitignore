@@ -1,0 +1,13 @@
+# Secrets and local configuration
+.env
+*.key
+credentials*.json
+
+# Local Docker data (Flowise database, encryption key, Qdrant storage)
+data/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
