@@ -1,0 +1,62 @@
+{
+  "source": "Synthetic experiment-status data for the Plant Research Intelligence Agent portfolio prototype. Not real research data.",
+  "last_updated": "2026-12-07",
+  "experiments": [
+    {
+      "experiment_id": "EXP-001",
+      "title": "Arabidopsis drought experiment",
+      "species": "Arabidopsis thaliana",
+      "status": "Active",
+      "progress_percent": 65,
+      "start_date": "2026-08-03",
+      "expected_completion": "2027-01-29",
+      "location": "Greenhouse 2",
+      "responsible_team": "Plant Stress Physiology"
+    },
+    {
+      "experiment_id": "EXP-002",
+      "title": "Barley leaf-width phenotyping",
+      "species": "Hordeum vulgare",
+      "status": "Completed",
+      "progress_percent": 100,
+      "start_date": "2026-03-16",
+      "expected_completion": "2026-09-30",
+      "location": "Growth chamber B",
+      "responsible_team": "Crop Genetics"
+    },
+    {
+      "experiment_id": "EXP-003",
+      "title": "Tomato heat-stress fruit set trial",
+      "species": "Solanum lycopersicum",
+      "status": "In Progress",
+      "progress_percent": 85,
+      "start_date": "2026-06-01",
+      "expected_completion": "2026-12-18",
+      "location": "Greenhouse 1",
+      "responsible_team": "Horticultural Physiology"
+    },
+    {
+      "experiment_id": "EXP-004",
+      "title": "Arabidopsis cadmium tolerance screen",
+      "species": "Arabidopsis thaliana",
+      "status": "Delayed",
+      "progress_percent": 30,
+      "start_date": "2026-09-14",
+      "expected_completion": "2027-03-31",
+      "location": "Hydroponics lab",
+      "responsible_team": "Plant Nutrition",
+      "note": "Delayed pending replacement of the hydroponic nutrient pump."
+    },
+    {
+      "experiment_id": "EXP-005",
+      "title": "Wheat root architecture imaging",
+      "species": "Triticum aestivum",
+      "status": "Planned",
+      "progress_percent": 0,
+      "start_date": "2027-01-11",
+      "expected_completion": "2027-05-28",
+      "location": "Rhizotron facility",
+      "responsible_team": "Root Biology"
+    }
+  ]
+}
