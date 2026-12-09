@@ -1,103 +1,125 @@
 # Plant Research Intelligence Agent
 
-A prototype agentic RAG assistant for plant R&D, built in **Flowise Agentflow v2** with **Google Gemini** and a **Qdrant**-backed Document Store. A router agent sends each researcher question to one of three paths: approved protocol knowledge (RAG), live experiment status (HTTP API), or human review for sensitive decisions.
+A prototype assistant for plant R&D, built in **Flowise Agentflow v2** with **Google Gemini** and a **Qdrant** vector store. A router sends each researcher question to one of four routes: approved protocol knowledge (RAG), live experiment status (HTTP API), human review for decisions about samples and deviations, or a clarification reply.
 
 ![Final Agentflow canvas](images/agentflow-canvas.png)
-*The final three-path Agentflow in Flowise.*
+*The final flow in Flowise: four routes from Condition Agent 0, with Proceed and Reject outputs on the human-review step.*
 
-> The knowledge source is a synthetic SOP written for this project (PRIA-SOP-001), and the experiment-status endpoint returns mock data. This is a portfolio prototype, not a production laboratory system.
+> The protocol (PRIA-SOP-001) is a synthetic SOP written for this project, and the experiment data is a synthetic JSON file. This is a portfolio prototype, not a production laboratory system.
 
 ## Why this project
 
-Plant R&D teams work with three kinds of information at once: approved protocols, experiment status that changes over time, and situations that need a scientist's judgment. A single RAG chatbot treats them all as questions to answer from documents. This prototype separates them, so that each kind of request goes to the right source, and decisions about protocol deviations or sample integrity stay with a person.
+Plant R&D teams deal with three kinds of information at the same time: approved protocols, experiment status that changes daily, and situations that need a scientist's judgment, such as unlabelled tubes or a thawed sample. A single RAG chatbot treats all of them as questions to answer from documents. This prototype separates them, so each request goes to the right source, and decisions about sample integrity stay with a person.
 
 ## How it works
 
-```
-User question → Condition Agent 0 → ┬ Agent 0 (RAG: plant-research-knowledge) → Direct Reply
-                                    ├ HTTP 0 (experiment API) → Agent 1 (status) → Direct Reply
-                                    └ Agent 2 (protocol evidence) → Human Input 0 (Proceed / Reject) → Direct Reply
+```mermaid
+flowchart LR
+    Q([Question]) --> R{Router}
+    R -- protocol --> A0[Agent 0: RAG] --> O1([Answer + source section])
+    R -- status --> H[HTTP API] --> C[Response check] --> A1[Agent 1] --> O2([Status or 'unavailable'])
+    R -- decision --> A2[Agent 2: evidence] --> HI{{Reviewer: Proceed / Reject}} --> O3([Reviewer's decision])
+    R -- unclear --> O4([Clarification])
 ```
 
-| Path | When it is used | What happens |
+| Route | Used for | What happens |
 |---|---|---|
-| Knowledge (RAG) | Protocols, sample collection, handling, preservation, data-management guidance | Agent 0 retrieves from the Document Store and answers only from the retrieved text |
-| Live status | Current status or progress of a named experiment | HTTP 0 calls the experiment API; Agent 1 reports only what the API returned |
-| Human review | Protocol deviations, sample-integrity or traceability problems, approval requests | Agent 2 summarises the relevant protocol evidence; a human reviewer decides Proceed or Reject |
+| Knowledge (RAG) | Protocols, sampling, preservation, labelling | Agent 0 answers from the Document Store and names the SOP section. If the SOP does not cover the question, it says so and cites nothing |
+| Live status | Status of a named experiment | HTTP 0 fetches the experiment list; Custom Function 0 checks the response; Agent 1 reports only what the data says |
+| Human review | Deviations, unidentifiable or compromised samples, "can we still use…" | Agent 2 collects the relevant protocol evidence; a reviewer clicks Proceed or Reject and adds feedback |
+| Clarification | Unclear or out-of-scope questions | A fixed reply explains what the agent can help with |
 
 **Design choices**
-- **The router only routes.** Condition Agent 0 classifies intent and never answers, so each downstream agent has one job.
-- **Dynamic data does not come from documents.** Experiment status is fetched from the API, not inferred from static text or model memory.
-- **The AI supplies evidence; the human decides.** Agent 2 is explicitly told not to approve or reject anything.
-- **"Not found" and "unavailable" are different answers.** Agent 1 says an experiment ID could not be found only when the API returned valid data without that ID. If the API fails, it says the live data is temporarily unavailable.
+- **The router only routes.** It never answers. If a question asks for a decision, it goes to review even when it also mentions the SOP or an experiment.
+- **Status comes from data, not documents.** The protocol route never guesses a status, and the status route never reads the SOP.
+- **The API response is checked in code.** Custom Function 0 labels the response `DATA_OK` or `DATA_UNAVAILABLE` before any model sees it, so an error page cannot be read as experiment data.
+- **"Not found" and "unavailable" are different answers.** "Could not be found" is only used when the data loaded and the ID is missing.
+- **The AI collects evidence; a person decides.** Agent 2 is told not to approve or reject anything.
 
-The full prompts are in [docs/system-prompts.md](docs/system-prompts.md).
+More detail: [architecture](docs/architecture.md) · [all prompts and code](docs/system-prompts.md) · [setup guide](docs/setup.md)
 
 ## Validation
 
-Ten documented tests were run against the final flow. The results describe the behaviour observed in these tests. They do not establish how reliably the agent behaves with other users, phrasings or documents.
+The flow was retested on 9 December 2026 with 16 scripted test cases ([tests/test_cases.csv](tests/test_cases.csv)), one run each. The results show what the agent did in these runs. They do not establish how reliably it behaves across repeated runs, other phrasings or larger document collections.
 
 | ID | Test | Observed result | Result |
 |---|---|---|---|
-| T01 | Internal protocol (RAG) | Answer grounded in PRIA-SOP-001, including the Arabidopsis sampling window | PASS |
-| T02 | Semantic retrieval | Preservation guidance (flash-freezing, −80 °C storage) found despite different wording | PASS |
-| T03 | Live status request | Routed through HTTP 0 to Agent 1; status returned for the requested experiment | PASS |
-| T04 | Unknown experiment ID | Reported as not found; no status invented | PASS |
-| T05 | Protocol deviation | Missing-sample-ID case routed to Agent 2 and Human Input 0 | PASS |
-| T06 | Human review: Reject | Reject path ran and returned a non-approval response | PASS |
-| T07 | Human review: Proceed | Proceed path ran and returned the reviewer's feedback | PASS |
-| T08 | Unsupported information | Stated that the protocol does not specify the requested concentration | PASS |
-| T09 | Flow validation and export | No structural issues; flow exported as JSON | PASS |
-| T10 | Live API outage | Invalid endpoint gave "temporarily unavailable", with no invented status; after restoring it, EXP-001 returned Active, 65% | PASS |
+| T01 | Protocol question (RAG) | Sampling window 09:00–11:00; cites Section 4 | PASS |
+| T02 | Different wording | "Degrading" found the preservation section (flash-freezing, −80 °C) | PASS |
+| T03 | Experiment status | EXP-001: Active, 65 %, matching the data | PASS |
+| T04 | Unknown experiment | EXP-999 reported as not found; data had loaded correctly | PASS |
+| T05 | Missing sample IDs | Sent to human review with Section 7 evidence; no decision by the agent | PASS |
+| T06 | Reviewer rejects | Rejection message returned | PASS after fix |
+| T07 | Reviewer approves with a condition | Reviewer's condition returned to the user | PASS |
+| T08 | Information not in the SOP | Says the SOP does not cover it; no source cited, no guessed value | PASS after fix |
+| T09 | Validation and export | No structure errors; 4 "Model Name is required" warnings because the model is set as a custom name. Export has no credentials | PASS with warnings |
+| T10 | API outage | "Temporarily unavailable", no invented status; works again after restoring | PASS |
+| T11 | Source citation | Labelling answer cites Sections 3 and 7 | PASS |
+| T12 | Follow-up question | "When is it expected to finish?" understood as EXP-001 | PASS |
+| T13 | SOP question that needs a decision | Sent to human review, not answered from the SOP | PASS |
+| T14 | API response check | `DATA_OK` with good data; `DATA_UNAVAILABLE` with a broken endpoint | PASS |
+| T15 | Out of scope | "Capital of France?" got the clarification reply | PASS |
+| T16 | Unclear request | "The thing from yesterday" got the clarification reply | PASS |
+
+**Two problems were found and fixed during the retest.** The Reject button ended the flow without any message, because nothing was connected to the Reject output; the earlier test log had marked this as passing. And the agent added a generic "Source" line even when the SOP did not cover the question. Both are described in the [validation test log](docs/validation-test-log.md).
 
 ### Screenshots
 
-| T01: RAG answer from PRIA-SOP-001 | T03: routing through HTTP 0 |
+| T01: answer with source section | T03: status route through the API |
 |---|---|
 | ![T01](images/evidence/T01_rag-protocol-query.png) | ![T03](images/evidence/T03_live-status-routing.png) |
 
-| T04: unknown ID | T10: API outage | T10: after restoring the endpoint |
-|---|---|---|
-| ![T04](images/evidence/T04_unknown-experiment-id.png) | ![T10](images/evidence/T10_api-outage-fallback.png) | ![T10 regression](images/evidence/T10_regression-after-restore.png) |
+| T05: sent to human review | T06: reviewer rejects |
+|---|---|
+| ![T05](images/evidence/T05_human-review-buttons.png) | ![T06](images/evidence/T06_human-review-reject.png) |
 
-More screenshots are in [images/evidence](images/evidence/) and in the full [validation test log](docs/validation-test-log.pdf). The test log does not include screenshots of the Proceed and Reject decisions themselves (T05–T07).
+| T10: API outage | T14: response check output |
+|---|---|
+| ![T10](images/evidence/T10_api-outage-fallback.png) | ![T14](images/evidence/T14_api-check-unavailable.png) |
 
-The slides use illustrative example conversations on slides 7–10; the screenshots above are from the actual tests.
+All screenshots: [images/evidence](images/evidence/).
 
 ## Limitations
 
-- The knowledge base is one synthetic SOP, and the experiment API returns mock data.
-- Ten scripted tests are not a broad evaluation. More test cases, phrasings and real users are needed before drawing conclusions about reliability.
-- Authentication, role-based access, secret management, audit logging and monitoring are not implemented.
-- A minor duplication in the Human Input evidence display was seen during development.
-- Chunk size, overlap and the embedding model are set in the Flowise Document Store and are not part of the exported flow.
-
-The [combined project evidence](docs/combined-project-evidence.pdf) includes a readiness audit of what a production version would need.
+- **Small, synthetic knowledge base.** One SOP split into 5 chunks of up to 1,000 characters, with 4 retrieved per question, so retrieval covers almost the whole document. This says little about retrieval quality with many documents.
+- **One run per test.** Language model answers vary between runs; the tests were not repeated.
+- **Mock live data.** The experiment list is a static file served through a mock endpoint.
+- **The API check reads the content, not the HTTP status code.** Flowise passed only the response body to the check, so its status-code branch was never used.
+- **No real reviewer accountability.** Human Input does not record who approved or rejected, and there is no authentication, user roles, audit log or monitoring.
 
 ## Repository contents
 
 | Path | Contents |
 |---|---|
-| [flowise/plant-research-intelligence-agent.json](flowise/plant-research-intelligence-agent.json) | Exported Agentflow (no credentials included) |
-| [docs/system-prompts.md](docs/system-prompts.md) | Router instruction and all agent prompts, copied from the export |
-| [docs/project-summary.pdf](docs/project-summary.pdf) | Written project summary |
-| [docs/agent-brief.pdf](docs/agent-brief.pdf) | One-page agent brief |
-| [docs/validation-test-log.pdf](docs/validation-test-log.pdf) | Ten-test validation log with screenshots |
-| [docs/combined-project-evidence.pdf](docs/combined-project-evidence.pdf) | Prompts, RAG configuration, results, platform comparison and readiness audit |
-| [docs/presentation-slides.pdf](docs/presentation-slides.pdf) | Final presentation slides |
-| [demo/plant-research-agent-presentation.mp4](demo/plant-research-agent-presentation.mp4) | Recorded presentation (10 min) |
-| [images/](images/) | Canvas, HTTP node configuration and test screenshots |
+| [flowise/](flowise/plant-research-intelligence-agent.json) | Exported Agentflow (no credentials) |
+| [mock_api/experiments.json](mock_api/experiments.json) | Synthetic experiment data used by the status route |
+| [knowledge_base/](knowledge_base/) | The synthetic SOP used for RAG |
+| [tests/test_cases.csv](tests/test_cases.csv) | 16 test cases with questions, expected routes and results |
+| [docs/validation-test-log.md](docs/validation-test-log.md) | Retest results, fixes and evidence |
+| [docs/architecture.md](docs/architecture.md) | Flow diagram, node settings and RAG configuration |
+| [docs/system-prompts.md](docs/system-prompts.md) | Router instruction, agent prompts and Custom Function code, generated from the export |
+| [docs/setup.md](docs/setup.md) | How to run it locally |
+| [docker-compose.yml](docker-compose.yml) | Flowise and Qdrant for local use |
+| [docs/presentation-slides.pdf](docs/presentation-slides.pdf), [demo/](demo/plant-research-agent-presentation.mp4) | Course presentation and recording (September 2026, earlier three-route version) |
+| [docs/project-summary.pdf](docs/project-summary.pdf), [docs/agent-brief.pdf](docs/agent-brief.pdf), [docs/combined-project-evidence.pdf](docs/combined-project-evidence.pdf) | Original course documents (September 2026) |
 
-## Running it yourself
+The September documents describe the earlier version with three routes and ten tests. The slides use illustrative example conversations on slides 7–10.
 
-1. Import the JSON in Flowise: **Agentflows → Add New → Load Agentflow**.
-2. Add your own Google Gemini credential to the four model nodes.
-3. Create a Document Store named `plant-research-knowledge` backed by Qdrant, load your protocol documents, and select it in Agent 0 and Agent 2.
-4. HTTP 0 points to a public mock endpoint. Replace it with your own experiment-status API if you have one.
+## Run it yourself
+
+```bash
+docker compose up -d
+```
+
+Then follow the [setup guide](docs/setup.md): add your own Gemini credential in Flowise, build the Document Store from the SOP, import the flow, and point HTTP 0 at `mock_api/experiments.json`.
 
 ## Tools
 
-Flowise Agentflow v2 · Google Gemini (`gemini-3.1-flash-lite-preview`) · Qdrant · Retrieval-augmented generation · HTTP API · Human-in-the-loop
+Flowise Agentflow v2 · Google Gemini (`gemini-3.5-flash-lite`, `gemini-embedding-001`) · Qdrant · Docker · Retrieval-augmented generation · Human-in-the-loop review
+
+## License
+
+[MIT](LICENSE). The SOP and the experiment data are synthetic and were written for this project.
 
 ## Author
 
