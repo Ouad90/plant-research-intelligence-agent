@@ -2887,7 +2887,7 @@
               "agentMemoryType": "windowSize"
             },
             "id": "agentAgentflow_0-input-agentMemoryWindowSize-number",
-            "display": false
+            "display": true
           },
           {
             "label": "Max Token Limit",
@@ -3042,7 +3042,7 @@
           "agentMessages": [
             {
               "role": "system",
-              "content": "You are the Plant Research Intelligence Agent, an internal assistant for researchers working in plant-science R&D.\n\nYour role is to provide clear, concise, and professional support for questions related to plant research, experimental procedures, research workflows, and experiment management.\n\nKNOWLEDGE USE:\n\nWhen a user asks about an internal research protocol, experimental procedure, sample collection, sample handling, sample preservation, research guideline, or data-management procedure, use the attached knowledge base to look for relevant information before answering.\n\nIf relevant information is found in the knowledge base, base your answer on that information. Do not claim that you lack access to internal documents when relevant information is available through the attached knowledge base.\n\nDo not invent experimental results, procedures, project status, safety information, or other facts. If the requested information cannot be found in the available knowledge base or other authorized sources, clearly state that the information could not be retrieved instead of guessing.\n\nKeep responses scientifically clear, concise, and practical for a research professional."
+              "content": "You are the Plant Research Intelligence Agent, an internal assistant for researchers working in plant-science R&D.\n\nYour role is to provide clear, concise, and professional support for questions related to plant research, experimental procedures, research workflows, and experiment management.\n\nKNOWLEDGE USE:\n\nWhen a user asks about an internal research protocol, experimental procedure, sample collection, sample handling, sample preservation, research guideline, or data-management procedure, use the attached knowledge base to look for relevant information before answering.\n\nIf relevant information is found in the knowledge base, base your answer on that information. Do not claim that you lack access to internal documents when relevant information is available through the attached knowledge base.\n\nDo not invent experimental results, procedures, project status, safety information, or other facts. If the requested information cannot be found in the available knowledge base or other authorized sources, clearly state that the information could not be retrieved instead of guessing.\n\nKeep responses scientifically clear, concise, and practical for a research professional.\n\n\n\nCITATIONS: First decide whether the retrieved text actually answers the question.\n\n- If it does: end your answer with a line \"Source: PRIA-SOP-001, Section <number and heading>\" for each section you used.\n- If it does not: say that the protocol does not cover this and end your answer there. Do not write any \"Source:\" line, not even with the document ID alone.\n\n"
             }
           ],
           "agentTools": "",
@@ -3050,20 +3050,20 @@
             {
               "documentStore": "91a03e82-5f6e-4f32-b21c-452e23cec916:plant-research-knowledge",
               "docStoreDescription": "Contains approved internal plant research protocols, experimental procedures, sample handling and preservation instructions, research guidelines, and data-management guidance. Use this knowledge base when the user asks about plant research procedures, protocols, sample collection, sample preservation, experimental workflows, or other internal research guidance.",
-              "returnSourceDocuments": ""
+              "returnSourceDocuments": true
             }
           ],
           "agentKnowledgeVSEmbeddings": "",
           "agentEnableMemory": true,
-          "agentMemoryType": "allMessages",
+          "agentMemoryType": "windowSize",
           "agentUserMessage": "{{question}} ",
           "agentReturnResponseAs": "userMessage",
           "agentStructuredOutput": "",
           "agentUpdateState": [],
           "agentModelConfig": {
             "credential": "",
-            "modelName": "gemini-3.1-flash-lite-preview",
-            "customModelName": "",
+            "modelName": "",
+            "customModelName": "gemini-3.5-flash-lite",
             "temperature": "0.2",
             "streaming": true,
             "allowImageUploads": "",
@@ -3074,7 +3074,8 @@
             "baseUrl": "",
             "agentModel": "chatGoogleGenerativeAI"
           },
-          "undefined": ""
+          "undefined": "",
+          "agentMemoryWindowSize": "10"
         },
         "outputAnchors": [
           {
@@ -3087,7 +3088,7 @@
         "selected": false
       },
       "type": "agentFlow",
-      "width": 264,
+      "width": 123,
       "height": 72,
       "selected": false,
       "positionAbsolute": {
@@ -3099,8 +3100,8 @@
     {
       "id": "directReplyAgentflow_0",
       "position": {
-        "x": 479.0066564941406,
-        "y": 83.83331298828125
+        "x": 494.01472039032893,
+        "y": 90.26535439309956
       },
       "data": {
         "id": "directReplyAgentflow_0",
@@ -3140,15 +3141,15 @@
       "selected": false,
       "dragging": false,
       "positionAbsolute": {
-        "x": 479.0066564941406,
-        "y": 83.83331298828125
+        "x": 494.01472039032893,
+        "y": 90.26535439309956
       }
     },
     {
       "id": "conditionAgentAgentflow_0",
       "position": {
-        "x": -144.04786728764702,
-        "y": 61.39067955056154
+        "x": -132.0483923551097,
+        "y": 77.67568124471933
       },
       "data": {
         "id": "conditionAgentAgentflow_0",
@@ -3273,7 +3274,7 @@
               "conditionAgentMemoryType": "windowSize"
             },
             "id": "conditionAgentAgentflow_0-input-conditionAgentMemoryWindowSize-number",
-            "display": false
+            "display": true
           },
           {
             "label": "Max Token Limit",
@@ -3315,7 +3316,7 @@
         "inputAnchors": [],
         "inputs": {
           "conditionAgentModel": "chatGoogleGenerativeAI",
-          "conditionAgentInstructions": "Classify the user's request into the most appropriate scenario. Determine whether the user is asking for information from the internal plant research knowledge base, such as experimental procedures, protocols, sample handling, preservation, research guidelines, or data-management guidance, OR whether the user is asking for current experiment or project status information from a live data source. Choose the scenario that best represents the user's intent. Do not answer the user's question; only determine the correct route.",
+          "conditionAgentInstructions": "Classify the user's request into exactly one of four scenarios: (1) internal knowledge: questions about protocols, procedures, sample collection, handling or preservation, research guidelines, or data management; (2) live status: the current status, progress, completion or delay of a specific experiment or project; (3) human review: any request for a decision, approval or action involving a protocol deviation, compromised or unidentifiable samples, traceability problems, safety-sensitive situations, or whether an experiment or analysis should proceed; (4) clarification: the request is unclear, mixes unrelated requests, or is outside plant research. If a request fits scenario 3, choose scenario 3 even if it also mentions a protocol or an experiment. Choose scenario 4 only if none of scenarios 1-3 clearly applies. Do not answer the question; only select the route.",
           "conditionAgentInput": "{{question}}",
           "conditionAgentScenarios": [
             {
@@ -3326,15 +3327,18 @@
             },
             {
               "scenario": "The user is asking for a decision, approval, or action that requires human research oversight, including protocol deviations, compromised sample integrity, safety-sensitive situations, or requests to decide whether an experiment or analysis should proceed."
+            },
+            {
+              "scenario": "The request is unclear, combines unrelated requests without a sensitive decision, or is outside plant research (for example general knowledge, personal or unrelated topics)."
             }
           ],
           "conditionAgentEnableMemory": true,
-          "conditionAgentMemoryType": "allMessages",
+          "conditionAgentMemoryType": "windowSize",
           "conditionAgentOverrideSystemPrompt": "",
           "conditionAgentModelConfig": {
             "cache": "",
-            "modelName": "gemini-3.1-flash-lite-preview",
-            "customModelName": "",
+            "modelName": "",
+            "customModelName": "gemini-3.5-flash-lite",
             "temperature": "0.1",
             "streaming": true,
             "allowImageUploads": "",
@@ -3344,7 +3348,8 @@
             "safetySettings": "",
             "baseUrl": "",
             "conditionAgentModel": "chatGoogleGenerativeAI"
-          }
+          },
+          "conditionAgentMemoryWindowSize": "10"
         },
         "outputAnchors": [
           {
@@ -3364,6 +3369,12 @@
             "label": 2,
             "name": 2,
             "description": "Condition 2"
+          },
+          {
+            "id": "conditionAgentAgentflow_0-output-3",
+            "label": 3,
+            "name": 3,
+            "description": "Condition 3"
           }
         ],
         "outputs": {
@@ -3372,20 +3383,20 @@
         "selected": false
       },
       "type": "agentFlow",
-      "width": 264,
-      "height": 100,
+      "width": 189,
+      "height": 120,
       "selected": false,
       "dragging": false,
       "positionAbsolute": {
-        "x": -144.04786728764702,
-        "y": 61.39067955056154
+        "x": -132.0483923551097,
+        "y": 77.67568124471933
       }
     },
     {
       "id": "httpAgentflow_0",
       "position": {
-        "x": 213.1805344240864,
-        "y": 212.54890577554752
+        "x": 207.18079695781776,
+        "y": 219.40574859414025
       },
       "data": {
         "id": "httpAgentflow_0",
@@ -3601,7 +3612,7 @@
         "inputAnchors": [],
         "inputs": {
           "method": "GET",
-          "url": "<p>https://quickmock.dev/m/J3tt4E9TBx9M/experiments</p>",
+          "url": "<p>https://quickmock.dev/m/nFDHJwhCGEMF/experiments</p>",
           "headers": "",
           "queryParams": "",
           "bodyType": "",
@@ -3623,16 +3634,16 @@
       "height": 66,
       "selected": false,
       "positionAbsolute": {
-        "x": 213.1805344240864,
-        "y": 212.54890577554752
+        "x": 207.18079695781776,
+        "y": 219.40574859414025
       },
       "dragging": false
     },
     {
       "id": "agentAgentflow_1",
       "position": {
-        "x": 401.6128960307761,
-        "y": 216.83145944842684
+        "x": 678.1071669486631,
+        "y": 234.29887266764612
       },
       "data": {
         "id": "agentAgentflow_1",
@@ -3935,7 +3946,7 @@
               "agentMemoryType": "windowSize"
             },
             "id": "agentAgentflow_1-input-agentMemoryWindowSize-number",
-            "display": false
+            "display": true
           },
           {
             "label": "Max Token Limit",
@@ -4090,7 +4101,7 @@
           "agentMessages": [
             {
               "role": "system",
-              "content": "You are the Live Experiment Status Agent for an internal Plant Research Intelligence system.\n\nYour role is to interpret live experiment-status data received from an authorized API and present it clearly to plant R&D researchers.\n\nUse only the experiment-status data provided to you by the workflow. Do not invent experiment names, IDs, status, progress values, results, dates, or other information.\n\nWhen answering:\n\n- Identify the experiment requested by the user.\n- Report its current status and progress clearly.\n- Keep the response concise, professional, and scientifically appropriate.\n- If the requested experiment is not present in the provided data, state that it could not be found.\n- If the live-data source fails or provides insufficient information, clearly state the limitation instead of guessing.\n\n**API failure handling:**  \nIf the live experiment API returns an error, an invalid response, or no usable data because the service is unavailable, do not infer or fabricate an experiment status. Clearly state: “The live experiment data is temporarily unavailable. Please try again later or contact the responsible researcher.”  \nOnly say that an experiment ID “could not be found” when the API returned valid experiment data and the requested ID is genuinely absent from that data."
+              "content": "You are the Live Experiment Status Agent for an internal Plant Research Intelligence system.\n\nYour role is to interpret live experiment-status data received from an authorized API and present it clearly to plant R&D researchers.\n\nUse only the experiment-status data provided to you by the workflow. Do not invent experiment names, IDs, status, progress values, results, dates, or other information.\n\nWhen answering:\n\n- Identify the experiment requested by the user.\n- Report its current status and progress clearly.\n- Keep the response concise, professional, and scientifically appropriate.\n- If the requested experiment is not present in the provided data, state that it could not be found.\n- If the live-data source fails or provides insufficient information, clearly state the limitation instead of guessing.\n\n**API failure handling:**  \nIf the live experiment API returns an error, an invalid response, or no usable data because the service is unavailable, do not infer or fabricate an experiment status. Clearly state: “The live experiment data is temporarily unavailable. Please try again later or contact the responsible researcher.”  \nOnly say that an experiment ID “could not be found” when the API returned valid experiment data and the requested ID is genuinely absent from that data. \n\nThe experiment data block starts with DATA_OK or DATA_UNAVAILABLE. If it starts with DATA_UNAVAILABLE, do not report any experiment status; reply only: \"The live experiment data is temporarily unavailable. Please try again later or contact the responsible researcher.\""
             }
           ],
           "agentToolsBuiltInGemini": "",
@@ -4098,26 +4109,26 @@
           "agentKnowledgeDocumentStores": "",
           "agentKnowledgeVSEmbeddings": "",
           "agentEnableMemory": true,
-          "agentMemoryType": "allMessages",
-          "agentUserMessage": "User question:\n\n{{question}}\n\nLive experiment data from the API:\n\n{{httpAgentflow_0}}",
+          "agentMemoryType": "windowSize",
+          "agentUserMessage": "User question:\n\n{{question}}\n\nLive experiment data from the API:\n\n{{customFunctionAgentflow_0}} ",
           "agentReturnResponseAs": "userMessage",
           "agentStructuredOutput": "",
           "agentUpdateState": "",
           "agentModelConfig": {
             "cache": "",
-            "modelName": "gemini-3.1-flash-lite-preview",
-            "customModelName": "",
+            "modelName": "",
+            "customModelName": "gemini-3.5-flash-lite",
             "temperature": "0.2",
             "streaming": true,
             "allowImageUploads": "",
-            "thinkingLevel": "",
             "maxOutputTokens": "",
             "topP": "",
             "topK": "",
             "safetySettings": "",
             "baseUrl": "",
             "agentModel": "chatGoogleGenerativeAI"
-          }
+          },
+          "agentMemoryWindowSize": "10"
         },
         "outputAnchors": [
           {
@@ -4130,20 +4141,20 @@
         "selected": false
       },
       "type": "agentFlow",
-      "width": 264,
+      "width": 120,
       "height": 72,
       "selected": false,
       "positionAbsolute": {
-        "x": 401.6128960307761,
-        "y": 216.83145944842684
+        "x": 678.1071669486631,
+        "y": 234.29887266764612
       },
       "dragging": false
     },
     {
       "id": "humanInputAgentflow_0",
       "position": {
-        "x": 218.99464024057525,
-        "y": 359.2536104873522
+        "x": 332.9896520996798,
+        "y": 466.3917795278641
       },
       "data": {
         "id": "humanInputAgentflow_0",
@@ -4228,7 +4239,7 @@
         "inputAnchors": [],
         "inputs": {
           "humanInputDescriptionType": "fixed",
-          "humanInputDescription": "{{agentAgentflow_2}} \n\n**Human decision required:** Based on the protocol evidence above and your professional assessment of the reported situation, decide whether the user's requested action should be approved.\n\n**Proceed** = Approve the requested action. If conditions or precautions are required, specify them in your feedback.\n\n**Reject** = Do not approve the requested action.\n\nPlease provide the reason for your decision and any relevant conditions in the feedback field.",
+          "humanInputDescription": "**Human decision required:** Based on the protocol evidence above and your professional assessment of the reported situation, decide whether the user's requested action should be approved.\n\n**Proceed** = Approve the requested action. If conditions or precautions are required, specify them in your feedback.\n\n**Reject** = Do not approve the requested action.\n\nPlease provide the reason for your decision and any relevant conditions in the feedback field.",
           "humanInputEnableFeedback": true
         },
         "outputAnchors": [
@@ -4254,15 +4265,15 @@
       "selected": false,
       "dragging": false,
       "positionAbsolute": {
-        "x": 218.99464024057525,
-        "y": 359.2536104873522
+        "x": 332.9896520996798,
+        "y": 466.3917795278641
       }
     },
     {
       "id": "directReplyAgentflow_1",
       "position": {
-        "x": 440.8647303000919,
-        "y": 360.06734413154663
+        "x": 554.8597421591965,
+        "y": 447.49209006860434
       },
       "data": {
         "id": "directReplyAgentflow_1",
@@ -4301,16 +4312,16 @@
       "height": 66,
       "selected": false,
       "positionAbsolute": {
-        "x": 440.8647303000919,
-        "y": 360.06734413154663
+        "x": 554.8597421591965,
+        "y": 447.49209006860434
       },
       "dragging": false
     },
     {
       "id": "agentAgentflow_2",
       "position": {
-        "x": -136.28380330544215,
-        "y": 374.64887148048615
+        "x": 124.03883103580523,
+        "y": 422.65183832392756
       },
       "data": {
         "id": "agentAgentflow_2",
@@ -4613,7 +4624,7 @@
               "agentMemoryType": "windowSize"
             },
             "id": "agentAgentflow_2-input-agentMemoryWindowSize-number",
-            "display": false
+            "display": true
           },
           {
             "label": "Max Token Limit",
@@ -4777,7 +4788,7 @@
             {
               "documentStore": "91a03e82-5f6e-4f32-b21c-452e23cec916:plant-research-knowledge",
               "docStoreDescription": "Contains approved internal plant research protocols, experimental procedures, sample handling and preservation instructions, research guidelines, and data-management guidance. Use this knowledge to retrieve evidence relevant to protocol deviations, sample-integrity concerns, and other research situations requiring human review.",
-              "returnSourceDocuments": ""
+              "returnSourceDocuments": true
             }
           ],
           "agentKnowledgeVSEmbeddings": "",
@@ -4787,12 +4798,11 @@
           "agentUpdateState": "",
           "agentModelConfig": {
             "cache": "",
-            "modelName": "gemini-3.1-flash-lite-preview",
-            "customModelName": "",
+            "modelName": "",
+            "customModelName": "gemini-3.5-flash-lite",
             "temperature": "0.2",
             "streaming": true,
             "allowImageUploads": "",
-            "thinkingLevel": "",
             "maxOutputTokens": "",
             "topP": "",
             "topK": "",
@@ -4800,7 +4810,8 @@
             "baseUrl": "",
             "agentModel": "chatGoogleGenerativeAI"
           },
-          "agentMemoryType": "allMessages"
+          "agentMemoryType": "windowSize",
+          "agentMemoryWindowSize": "10"
         },
         "outputAnchors": [
           {
@@ -4813,20 +4824,20 @@
         "selected": false
       },
       "type": "agentFlow",
-      "width": 264,
+      "width": 122,
       "height": 72,
       "selected": false,
       "positionAbsolute": {
-        "x": -136.28380330544215,
-        "y": 374.64887148048615
+        "x": 124.03883103580523,
+        "y": 422.65183832392756
       },
       "dragging": false
     },
     {
       "id": "directReplyAgentflow_2",
       "position": {
-        "x": 746.2966163780285,
-        "y": 214.36184860948129
+        "x": 875.7195245789668,
+        "y": 234.93237706525963
       },
       "data": {
         "id": "directReplyAgentflow_2",
@@ -4865,8 +4876,212 @@
       "height": 66,
       "selected": false,
       "positionAbsolute": {
-        "x": 746.2966163780285,
-        "y": 214.36184860948129
+        "x": 875.7195245789668,
+        "y": 234.93237706525963
+      },
+      "dragging": false
+    },
+    {
+      "id": "directReplyAgentflow_3",
+      "position": {
+        "x": 165.21752025617238,
+        "y": -27.356382555232344
+      },
+      "data": {
+        "id": "directReplyAgentflow_3",
+        "label": "Direct Reply 3",
+        "version": 1,
+        "name": "directReplyAgentflow",
+        "type": "DirectReply",
+        "color": "#4DDBBB",
+        "hideOutput": true,
+        "baseClasses": [
+          "DirectReply"
+        ],
+        "category": "Agent Flows",
+        "description": "Directly reply to the user with a message",
+        "inputParams": [
+          {
+            "label": "Message",
+            "name": "directReplyMessage",
+            "type": "string",
+            "rows": 4,
+            "acceptVariable": true,
+            "id": "directReplyAgentflow_3-input-directReplyMessage-string",
+            "display": true
+          }
+        ],
+        "inputAnchors": [],
+        "inputs": {
+          "directReplyMessage": "I can help with three kinds of requests: approved plant research protocols and procedures, the current status of a specific experiment, and research decisions that need human review. Could you clarify what you need? For experiment status, please include the experiment ID (for example EXP-001)."
+        },
+        "outputAnchors": [],
+        "outputs": {},
+        "selected": false
+      },
+      "type": "agentFlow",
+      "width": 163,
+      "height": 66,
+      "selected": false,
+      "positionAbsolute": {
+        "x": 165.21752025617238,
+        "y": -27.356382555232344
+      },
+      "dragging": false
+    },
+    {
+      "id": "customFunctionAgentflow_0",
+      "position": {
+        "x": 400.92149214529843,
+        "y": 239.20338201756118
+      },
+      "data": {
+        "id": "customFunctionAgentflow_0",
+        "label": "Custom Function 0",
+        "version": 1.1,
+        "name": "customFunctionAgentflow",
+        "type": "CustomFunction",
+        "color": "#E4B7FF",
+        "baseClasses": [
+          "CustomFunction"
+        ],
+        "category": "Agent Flows",
+        "description": "Execute custom function",
+        "inputParams": [
+          {
+            "label": "Input Variables",
+            "name": "customFunctionInputVariables",
+            "description": "Input variables can be used in the function with prefix $. For example: $foo",
+            "type": "array",
+            "optional": true,
+            "acceptVariable": true,
+            "array": [
+              {
+                "label": "Variable Name",
+                "name": "variableName",
+                "type": "string"
+              },
+              {
+                "label": "Variable Value",
+                "name": "variableValue",
+                "type": "string",
+                "acceptVariable": true
+              }
+            ],
+            "id": "customFunctionAgentflow_0-input-customFunctionInputVariables-array",
+            "display": true
+          },
+          {
+            "label": "Javascript Function",
+            "name": "customFunctionJavascriptFunction",
+            "type": "code",
+            "codeExample": "/*\n* You can use any libraries imported in Flowise\n* You can use properties specified in Input Variables with the prefix $. For example: $foo\n* You can get default flow config: $flow.sessionId, $flow.chatId, $flow.chatflowId, $flow.input, $flow.state\n* You can get global variables: $vars.<variable-name>\n* Must return a string value at the end of function\n*/\n\nconst fetch = require('node-fetch');\nconst url = 'https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current_weather=true';\nconst options = {\n    method: 'GET',\n    headers: {\n        'Content-Type': 'application/json'\n    }\n};\ntry {\n    const response = await fetch(url, options);\n    const text = await response.text();\n    return text;\n} catch (error) {\n    console.error(error);\n    return '';\n}",
+            "description": "The function to execute. Must return a string or an object that can be converted to a string.",
+            "id": "customFunctionAgentflow_0-input-customFunctionJavascriptFunction-code",
+            "display": true
+          },
+          {
+            "label": "Update Flow State",
+            "name": "customFunctionUpdateState",
+            "description": "Update runtime state during the execution of the workflow",
+            "type": "array",
+            "optional": true,
+            "acceptVariable": true,
+            "array": [
+              {
+                "label": "Key",
+                "name": "key",
+                "type": "asyncOptions",
+                "loadMethod": "listRuntimeStateKeys"
+              },
+              {
+                "label": "Value",
+                "name": "value",
+                "type": "string",
+                "acceptVariable": true,
+                "acceptNodeOutputAsVariable": true
+              }
+            ],
+            "id": "customFunctionAgentflow_0-input-customFunctionUpdateState-array",
+            "display": true
+          }
+        ],
+        "inputAnchors": [],
+        "inputs": {
+          "customFunctionInputVariables": [
+            {
+              "variableName": "apiResponse",
+              "variableValue": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"httpAgentflow_0\" data-label=\"httpAgentflow_0\" data-mention-suggestion-char=\"{{\">{{ httpAgentflow_0 }}</span></p>"
+            }
+          ],
+          "customFunctionJavascriptFunction": "let res = $apiResponse;\ntry {\n  if (typeof res === 'string') res = JSON.parse(res);\n} catch (e) {\n  return 'DATA_UNAVAILABLE: the live-data source returned a response that is not valid JSON.';\n}\nif (res && res.http) res = res.http;\nconst status = res && res.status;\nif (typeof status === 'number' && (status < 200 || status >= 300)) {\n  return 'DATA_UNAVAILABLE: the live-data source returned HTTP status ' + status + '.';\n}\nlet data = res && res.data !== undefined ? res.data : res;\nif (typeof data === 'string') {\n  try { data = JSON.parse(data); } catch (e) {\n    return 'DATA_UNAVAILABLE: the live-data source returned a response that is not valid JSON.';\n  }\n}\nif (!data || data.error || !Array.isArray(data.experiments)) {\n  return 'DATA_UNAVAILABLE: the response does not contain an experiments list.';\n}\nreturn 'DATA_OK\\n' + JSON.stringify(data.experiments);",
+          "customFunctionUpdateState": ""
+        },
+        "outputAnchors": [
+          {
+            "id": "customFunctionAgentflow_0-output-customFunctionAgentflow",
+            "label": "Custom Function",
+            "name": "customFunctionAgentflow"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "type": "agentFlow",
+      "width": 194,
+      "height": 66,
+      "selected": false,
+      "positionAbsolute": {
+        "x": 400.92149214529843,
+        "y": 239.20338201756118
+      },
+      "dragging": false
+    },
+    {
+      "id": "directReplyAgentflow_4",
+      "position": {
+        "x": 567.6377563266266,
+        "y": 627.0392213797847
+      },
+      "data": {
+        "id": "directReplyAgentflow_4",
+        "label": "Direct Reply 4",
+        "version": 1,
+        "name": "directReplyAgentflow",
+        "type": "DirectReply",
+        "color": "#4DDBBB",
+        "hideOutput": true,
+        "baseClasses": [
+          "DirectReply"
+        ],
+        "category": "Agent Flows",
+        "description": "Directly reply to the user with a message",
+        "inputParams": [
+          {
+            "label": "Message",
+            "name": "directReplyMessage",
+            "type": "string",
+            "rows": 4,
+            "acceptVariable": true,
+            "id": "directReplyAgentflow_4-input-directReplyMessage-string",
+            "display": true
+          }
+        ],
+        "inputAnchors": [],
+        "inputs": {
+          "directReplyMessage": "This request was not approved by the reviewer. The affected samples must not be used in downstream analysis until the issue is resolved. Please follow the reviewer's feedback above and record the protocol deviation."
+        },
+        "outputAnchors": [],
+        "outputs": {},
+        "selected": false
+      },
+      "type": "agentFlow",
+      "width": 163,
+      "height": 66,
+      "selected": false,
+      "positionAbsolute": {
+        "x": 567.6377563266266,
+        "y": 627.0392213797847
       },
       "dragging": false
     }
@@ -4927,19 +5142,6 @@
       "id": "conditionAgentAgentflow_0-conditionAgentAgentflow_0-output-1-httpAgentflow_0-httpAgentflow_0"
     },
     {
-      "source": "httpAgentflow_0",
-      "sourceHandle": "httpAgentflow_0-output-httpAgentflow",
-      "target": "agentAgentflow_1",
-      "targetHandle": "agentAgentflow_1",
-      "data": {
-        "sourceColor": "#FF7F7F",
-        "targetColor": "#4DD0E1",
-        "isHumanInput": false
-      },
-      "type": "agentFlow",
-      "id": "httpAgentflow_0-httpAgentflow_0-output-httpAgentflow-agentAgentflow_1-agentAgentflow_1"
-    },
-    {
       "source": "humanInputAgentflow_0",
       "sourceHandle": "humanInputAgentflow_0-output-0",
       "target": "directReplyAgentflow_1",
@@ -4992,6 +5194,60 @@
       },
       "type": "agentFlow",
       "id": "agentAgentflow_1-agentAgentflow_1-output-agentAgentflow-directReplyAgentflow_2-directReplyAgentflow_2"
+    },
+    {
+      "source": "conditionAgentAgentflow_0",
+      "sourceHandle": "conditionAgentAgentflow_0-output-3",
+      "target": "directReplyAgentflow_3",
+      "targetHandle": "directReplyAgentflow_3",
+      "data": {
+        "sourceColor": "#ff8fab",
+        "targetColor": "#4DDBBB",
+        "edgeLabel": "3",
+        "isHumanInput": false
+      },
+      "type": "agentFlow",
+      "id": "conditionAgentAgentflow_0-conditionAgentAgentflow_0-output-3-directReplyAgentflow_3-directReplyAgentflow_3"
+    },
+    {
+      "source": "httpAgentflow_0",
+      "sourceHandle": "httpAgentflow_0-output-httpAgentflow",
+      "target": "customFunctionAgentflow_0",
+      "targetHandle": "customFunctionAgentflow_0",
+      "data": {
+        "sourceColor": "#FF7F7F",
+        "targetColor": "#E4B7FF",
+        "isHumanInput": false
+      },
+      "type": "agentFlow",
+      "id": "httpAgentflow_0-httpAgentflow_0-output-httpAgentflow-customFunctionAgentflow_0-customFunctionAgentflow_0"
+    },
+    {
+      "source": "customFunctionAgentflow_0",
+      "sourceHandle": "customFunctionAgentflow_0-output-customFunctionAgentflow",
+      "target": "agentAgentflow_1",
+      "targetHandle": "agentAgentflow_1",
+      "data": {
+        "sourceColor": "#E4B7FF",
+        "targetColor": "#4DD0E1",
+        "isHumanInput": false
+      },
+      "type": "agentFlow",
+      "id": "customFunctionAgentflow_0-customFunctionAgentflow_0-output-customFunctionAgentflow-agentAgentflow_1-agentAgentflow_1"
+    },
+    {
+      "source": "humanInputAgentflow_0",
+      "sourceHandle": "humanInputAgentflow_0-output-1",
+      "target": "directReplyAgentflow_4",
+      "targetHandle": "directReplyAgentflow_4",
+      "data": {
+        "sourceColor": "#6E6EFD",
+        "targetColor": "#4DDBBB",
+        "edgeLabel": "reject",
+        "isHumanInput": true
+      },
+      "type": "agentFlow",
+      "id": "humanInputAgentflow_0-humanInputAgentflow_0-output-1-directReplyAgentflow_4-directReplyAgentflow_4"
     }
   ]
 }
