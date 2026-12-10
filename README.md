@@ -100,10 +100,9 @@ All screenshots: [images/evidence](images/evidence/).
 | [docs/system-prompts.md](docs/system-prompts.md) | Router instruction, agent prompts and Custom Function code, generated from the export |
 | [docs/setup.md](docs/setup.md) | How to run it locally |
 | [docker-compose.yml](docker-compose.yml) | Flowise and Qdrant for local use |
-| [docs/presentation-slides.pdf](docs/presentation-slides.pdf), [demo/](demo/plant-research-agent-presentation.mp4) | Course presentation and recording (September 2026, earlier three-route version) |
-| [docs/project-summary.pdf](docs/project-summary.pdf), [docs/agent-brief.pdf](docs/agent-brief.pdf), [docs/combined-project-evidence.pdf](docs/combined-project-evidence.pdf) | Original course documents (September 2026) |
+| [docs/archive/](docs/archive/), [demo/](demo/plant-research-agent-presentation.mp4) | **Historical (September 2026):** course presentation, recording, project summary, agent brief, evidence pack and the original ten-test log |
 
-The September documents describe the earlier version with three routes and ten tests. The slides use illustrative example conversations on slides 7–10.
+Everything above the archive row describes the current version. The September material documents the earlier three-route version with ten tests and is kept for reference only; see [docs/archive/README.md](docs/archive/README.md).
 
 ## Run it yourself
 
@@ -115,7 +114,7 @@ Then follow the [setup guide](docs/setup.md): add your own Gemini credential in 
 
 ## Tools
 
-Flowise Agentflow v2 · Google Gemini (`gemini-3.5-flash-lite`, `gemini-embedding-001`) · Qdrant · Docker · Retrieval-augmented generation · Human-in-the-loop review
+Flowise 3.1.2 (Agentflow v2) · Google Gemini (`gemini-3.5-flash-lite`, `gemini-embedding-001`) · Qdrant · Docker · Retrieval-augmented generation · Human-in-the-loop review
 
 ## License
 
