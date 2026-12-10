@@ -3612,7 +3612,7 @@
         "inputAnchors": [],
         "inputs": {
           "method": "GET",
-          "url": "<p>https://quickmock.dev/m/nFDHJwhCGEMF/experiments</p>",
+          "url": "<p>https://raw.githubusercontent.com/Ouad90/plant-research-intelligence-agent/main/mock_api/experiments.json</p>",
           "headers": "",
           "queryParams": "",
           "bodyType": "",
@@ -4153,8 +4153,8 @@
     {
       "id": "humanInputAgentflow_0",
       "position": {
-        "x": 332.9896520996798,
-        "y": 466.3917795278641
+        "x": 295.91699122889435,
+        "y": 442.80008624645524
       },
       "data": {
         "id": "humanInputAgentflow_0",
@@ -4265,8 +4265,8 @@
       "selected": false,
       "dragging": false,
       "positionAbsolute": {
-        "x": 332.9896520996798,
-        "y": 466.3917795278641
+        "x": 295.91699122889435,
+        "y": 442.80008624645524
       }
     },
     {
