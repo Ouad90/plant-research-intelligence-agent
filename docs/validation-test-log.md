@@ -2,6 +2,7 @@
 
 **Retest date:** 9 December 2026
 **Flow version:** [flowise/plant-research-intelligence-agent.json](../flowise/plant-research-intelligence-agent.json) (final export of the same day)
+**Flowise:** 3.1.2 (Docker)  
 **Model:** Google Gemini `gemini-3.5-flash-lite` in all four model nodes
 **Live data:** synthetic experiment list ([mock_api/experiments.json](../mock_api/experiments.json)) served from a temporary quickmock.dev endpoint during the tests. On 10 December 2026 HTTP 0 was switched to the raw GitHub URL of the same file; EXP-001 still returned Active, 65 %
 

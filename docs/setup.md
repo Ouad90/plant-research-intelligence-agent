@@ -2,6 +2,8 @@
 
 This guide rebuilds the agent on your own machine. It assumes Docker Desktop and a Google AI Studio API key.
 
+The Compose file pins the versions the flow was tested with: Flowise 3.1.2 and Qdrant 1.19.1. Other Flowise versions may change node settings or the export format.
+
 ## 1. Start Flowise and Qdrant
 
 ```bash
