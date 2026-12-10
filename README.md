@@ -83,7 +83,7 @@ All screenshots: [images/evidence](images/evidence/).
 
 - **Small, synthetic knowledge base.** One SOP split into 5 chunks of up to 1,000 characters, with 4 retrieved per question, so retrieval covers almost the whole document. This says little about retrieval quality with many documents.
 - **One run per test.** Language model answers vary between runs; the tests were not repeated.
-- **Mock live data.** The experiment list is a static file served through a mock endpoint.
+- **Mock live data.** The experiment list is a static file in this repository, read through its raw GitHub URL.
 - **The API check reads the content, not the HTTP status code.** Flowise passed only the response body to the check, so its status-code branch was never used.
 - **No real reviewer accountability.** Human Input does not record who approved or rejected, and there is no authentication, user roles, audit log or monitoring.
 
@@ -111,7 +111,7 @@ The September documents describe the earlier version with three routes and ten t
 docker compose up -d
 ```
 
-Then follow the [setup guide](docs/setup.md): add your own Gemini credential in Flowise, build the Document Store from the SOP, import the flow, and point HTTP 0 at `mock_api/experiments.json`.
+Then follow the [setup guide](docs/setup.md): add your own Gemini credential in Flowise, build the Document Store from the SOP, and import the flow. HTTP 0 already reads `mock_api/experiments.json` from this repository.
 
 ## Tools
 
