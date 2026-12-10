@@ -3,7 +3,7 @@
 **Retest date:** 9 December 2026
 **Flow version:** [flowise/plant-research-intelligence-agent.json](../flowise/plant-research-intelligence-agent.json) (final export of the same day)
 **Model:** Google Gemini `gemini-3.5-flash-lite` in all four model nodes
-**Live data:** synthetic experiment list ([mock_api/experiments.json](../mock_api/experiments.json)) served from a temporary quickmock.dev endpoint
+**Live data:** synthetic experiment list ([mock_api/experiments.json](../mock_api/experiments.json)) served from a temporary quickmock.dev endpoint during the tests. On 10 December 2026 HTTP 0 was switched to the raw GitHub URL of the same file; EXP-001 still returned Active, 65 %
 
 Each test was run once in the Flowise test chat, with the chat cleared before each test (except T12, which needs the previous turn). The exact questions and expected results are in [tests/test_cases.csv](../tests/test_cases.csv). A PASS means the observed answer and route matched the expected result in that run. It does not show how reliably the agent behaves across repeated runs, other phrasings or other documents.
 

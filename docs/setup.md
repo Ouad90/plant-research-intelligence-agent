@@ -39,13 +39,11 @@ If Flowise runs in Docker but Qdrant runs separately on your computer, use `http
 
 ## 5. Point HTTP 0 at the experiment data
 
-HTTP 0 needs a URL that returns the JSON in [mock_api/experiments.json](../mock_api/experiments.json). Options:
+The exported flow already reads the experiment data from this repository:
 
-- the raw GitHub URL of that file, once the repository is public
-- any mock API service (paste the file as the response body)
-- your own experiment-status API returning the same structure
+`https://raw.githubusercontent.com/Ouad90/plant-research-intelligence-agent/main/mock_api/experiments.json`
 
-The URL in the exported flow points to a temporary mock endpoint and will have expired.
+No change is needed to try it. To use other data, point HTTP 0 at any URL that returns the same JSON structure, for example your own experiment-status API.
 
 ## 6. Run the tests
 

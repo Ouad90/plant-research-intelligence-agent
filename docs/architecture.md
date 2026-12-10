@@ -27,7 +27,7 @@ flowchart LR
 |---|---|---|
 | Condition Agent 0 | Classifies the question into one of four routes. Never answers. | Temperature 0.1. Human review wins if a request also mentions a protocol or an experiment; clarification only if no other route clearly applies |
 | Agent 0 | Answers protocol questions from the Document Store | Temperature 0.2. Cites `PRIA-SOP-001, Section …` only when the retrieved text answers the question |
-| HTTP 0 | Fetches the experiment list | GET, no credentials. Points to a mock endpoint serving [mock_api/experiments.json](../mock_api/experiments.json) |
+| HTTP 0 | Fetches the experiment list | GET, no credentials. Reads [mock_api/experiments.json](../mock_api/experiments.json) from this repository (raw GitHub URL) |
 | Custom Function 0 | Checks the API response before any model sees it | Returns `DATA_OK` + list, or `DATA_UNAVAILABLE: <reason>` if the response is not JSON or has no experiments list |
 | Agent 1 | Reports the requested experiment's status | Temperature 0.2. Reports nothing when it receives `DATA_UNAVAILABLE`; says "could not be found" only for valid data without the ID |
 | Agent 2 | Collects protocol evidence for a reviewer | Temperature 0.2. Explicitly told not to approve or reject |
